@@ -1,11 +1,11 @@
 {
   "name": "lineformatter",
   "displayName": "LineFormatter",
-  "description": "A simple VS Code extension to normalize newline characters in text.",
+  "description": "Normalize newline characters, and copy text so that blank lines survive pasting into rich text editors such as Dynamics 365 (DfM).",
   "publisher": "himiyosh",
   "icon": "icon.png",
   "license": "MIT",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "engines": {
     "vscode": "^1.98.0"
   },
@@ -16,6 +16,14 @@
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
+      {
+        "command": "extension.copyForRichTextPaste",
+        "title": "LineFormatter: Copy for Rich Text Paste (keep blank lines)"
+      },
+      {
+        "command": "extension.fillBlankLines",
+        "title": "LineFormatter: Fill Blank Lines for Rich Text Paste"
+      },
       {
         "command": "extension.convertDoubleToSingleNewline",
         "title": "LineFormatter: Convert Double Newlines to Single"
@@ -28,7 +36,46 @@
         "command": "extension.convertSemicolonToNewline",
         "title": "LineFormatter: Convert Semicolons to Newlines"
       }
-    ]
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "extension.copyForRichTextPaste",
+          "group": "9_cutcopypaste@99"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "LineFormatter",
+      "properties": {
+        "lineformatter.richTextPaste.mode": {
+          "type": "string",
+          "enum": [
+            "doubleAndFill",
+            "fillOnly"
+          ],
+          "enumDescriptions": [
+            "Every line becomes its own paragraph and blank lines get a filler. Works whether the editor splits paragraphs on single or double newlines (Windows and Mac).",
+            "Only blank lines get a filler; single newlines stay as they are."
+          ],
+          "default": "doubleAndFill",
+          "markdownDescription": "How `LineFormatter: Copy for Rich Text Paste` prepares the text."
+        },
+        "lineformatter.richTextPaste.filler": {
+          "type": "string",
+          "enum": [
+            "fullWidthSpace",
+            "nbsp"
+          ],
+          "enumDescriptions": [
+            "Full-width space (U+3000). Invisible in Japanese emails.",
+            "No-break space (U+00A0)."
+          ],
+          "default": "fullWidthSpace",
+          "markdownDescription": "Invisible character put on blank lines so that the rich text editor keeps them."
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
@@ -36,18 +83,20 @@
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src",
-    "test": "vscode-test"
+    "test": "vscode-test",
+    "test:unit": "npm run compile && mocha --ui tdd out/test/formatter.test.js"
   },
   "devDependencies": {
-    "@types/vscode": "^1.98.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "20.x",
+    "@types/vscode": "^1.98.0",
     "@typescript-eslint/eslint-plugin": "^8.28.0",
     "@typescript-eslint/parser": "^8.28.0",
-    "eslint": "^9.23.0",
-    "typescript": "^5.8.2",
     "@vscode/test-cli": "^0.0.10",
-    "@vscode/test-electron": "^2.4.1"
+    "@vscode/test-electron": "^2.4.1",
+    "eslint": "^9.23.0",
+    "mocha": "^10.8.2",
+    "typescript": "^5.8.2"
   },
   "repository": {
     "type": "git",
