@@ -1,119 +1,83 @@
-# LineFormatter README
-🚀 A simple VS Code extension to normalize newline characters in your text, and to copy text so that blank lines survive pasting into rich text editors such as Dynamics 365.
+<div align="center">
 
-> 📦 From version 0.1.0, LineFormatter is published by **Studio344** (`Studio344.line-formatter`). If you installed the earlier `himiyosh.lineformatter`, please uninstall it and install this one.
->
-> 0.1.0 から公開元が **Studio344** (`Studio344.line-formatter`) になりました。旧版 `himiyosh.lineformatter` をお使いの方は、アンインストールしてこちらをインストールしてください。
+<img src="docs/media/lineformatter-banner.png" alt="LineFormatter: keep blank lines when you paste into rich text editors" width="920">
 
----
+**Paste into email and rich text editors without losing a single blank line.**
 
-## Features
+[![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/Studio344.line-formatter?label=Marketplace&color=2F7DF6&labelColor=16388C)](https://marketplace.visualstudio.com/items?itemName=Studio344.line-formatter)
+[![Installs](https://img.shields.io/visual-studio-marketplace/i/Studio344.line-formatter?color=2F7DF6&labelColor=16388C)](https://marketplace.visualstudio.com/items?itemName=Studio344.line-formatter)
+[![License: MIT](https://img.shields.io/badge/license-MIT-9AF0DC?labelColor=16388C)](LICENSE.md)
 
-- 📋 Copy text for a rich text editor so that its blank lines are not dropped (Windows and Mac)
-- ⬜ Put an invisible filler on blank lines in place
-- 🔁 Collapse two or more consecutive newlines into a single newline
-- 🔁 Convert single newlines (`\n`) into double (`\n\n`)
-- 🔁 Replace semicolons (`;`) with newlines (`\n`)
-- 💡 Works on selected text or the entire document
+**English** · [日本語](README.ja.md)
 
----
+</div>
 
-## Why blank lines disappear in rich text editors
+**Try it now:** [Install from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Studio344.line-formatter) · or run `ext install Studio344.line-formatter` in the VS Code Quick Open (`Ctrl+P` / `Cmd+P`)
 
-Rich text editors such as the Dynamics 365 email editor turn each pasted line into an HTML paragraph. A blank line becomes an empty paragraph, which the editor removes or shows with no height, so the blank line disappears. Adding more newlines only adds more empty paragraphs.
+## See it in action
 
-LineFormatter fixes this by putting an invisible character (a full-width space by default) on each blank line. The paragraph is no longer empty, so the editor keeps it.
+<img src="docs/media/before-after.png" alt="Side-by-side comparison. With a plain paste, the rich text editor drops every blank line. With Copy for Rich Text Paste, all four blank lines are kept." width="920">
 
----
+- **Keep every blank line.** Rich text editors, such as the Dynamics 365 email editor, drop empty lines when you paste. LineFormatter puts an invisible full-width space on each blank line so the editor keeps it.
+- **One copy works on Windows and Mac.** The default mode also gives every line its own paragraph, so the same text pastes correctly whether the editor splits paragraphs on single or double newlines.
+- **Leave your file as it is.** The copy command changes only what goes to the clipboard, and copies plain text only, so editor colors and fonts never end up in your email.
+- **Clean up newlines fast.** Collapse runs of blank lines, double single newlines, or turn semicolons into line breaks on the selection or the whole file.
 
-## Usage
+## Quick start
 
-### Copy for a rich text editor (recommended)
+1. Install LineFormatter from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=Studio344.line-formatter).
+2. Select the text you want to send. Select nothing to use the whole file.
+3. Right-click and choose **LineFormatter: Copy for Rich Text Paste (keep blank lines)**, then paste into your email or editor.
 
-1. Select the text, or select nothing to use the whole document
-2. Right-click and choose `LineFormatter: Copy for Rich Text Paste (keep blank lines)`, or run it from the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`)
-3. Paste into the rich text editor
-
-The document itself is not changed. Only plain text is copied, so the colours and fonts of VS Code do not follow into the email.
-
-To run it with a shortcut, assign a key to `extension.copyForRichTextPaste` in Keyboard Shortcuts.
-
-### Other commands
-
-1. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`)
-2. Run one of the commands below
-
-📝 The commands transform the selected text. If no text is selected, the entire document is transformed.
-
----
+To run it from the keyboard, open **Keyboard Shortcuts** and assign a key to `extension.copyForRichTextPaste`.
 
 ## Commands
 
-| Command | Description |
-|--------|-------------|
-| `LineFormatter: Copy for Rich Text Paste (keep blank lines)` | Copies the text prepared for a rich text editor, without changing the document |
-| `LineFormatter: Fill Blank Lines for Rich Text Paste` | Puts the filler on blank lines in the document |
-| `LineFormatter: Convert Double Newlines to Single` | Collapses sequences of two or more newlines into a single newline |
-| `LineFormatter: Convert Single Newlines to Double` | Inserts an extra newline, avoiding duplication |
-| `LineFormatter: Convert Semicolons to Newlines` | Replaces all `;` with a newline |
+| Command | What it does |
+| --- | --- |
+| **Copy for Rich Text Paste (keep blank lines)** | Copies the selection or the whole file, ready for a rich text editor. The file is not changed. Also in the editor context menu. |
+| **Fill Blank Lines for Rich Text Paste** | Puts the invisible filler on every blank line in the file itself. |
+| **Convert Double Newlines to Single** | Collapses two or more newlines in a row into one. |
+| **Convert Single Newlines to Double** | Adds an empty line after every single newline and leaves existing runs alone. |
+| **Convert Semicolons to Newlines** | Replaces every `;` with a line break. |
 
----
+All commands start with `LineFormatter:` in the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
 
-## Extension Settings
+## Settings
 
 | Setting | Default | Description |
-|--------|---------|-------------|
-| `lineformatter.richTextPaste.mode` | `doubleAndFill` | `doubleAndFill` makes every line its own paragraph and fills blank lines. It works whether the editor splits paragraphs on single or double newlines. `fillOnly` only fills blank lines. |
+| --- | --- | --- |
+| `lineformatter.richTextPaste.mode` | `doubleAndFill` | `doubleAndFill` gives every line its own paragraph and fills blank lines, which works on both Windows and Mac. `fillOnly` only fills blank lines. |
 | `lineformatter.richTextPaste.filler` | `fullWidthSpace` | The invisible character put on blank lines. `fullWidthSpace` (U+3000) or `nbsp` (U+00A0). |
 
----
+<details>
+<summary>How it works</summary>
 
-## License
+Rich text editors turn each pasted line into an HTML paragraph. A blank line becomes an empty paragraph, which the editor removes or shows with no height, so the blank line disappears. Adding more newlines only adds more empty paragraphs.
 
-MIT
+LineFormatter puts an invisible character on every blank line. The paragraph is no longer empty, so the editor keeps it, and nothing extra shows in the message.
 
----
+In `doubleAndFill` mode, the lines are also separated by an empty line. Editors that treat every newline as a line break drop those separators, and editors that only split paragraphs on a double newline still get one paragraph per line, so one copy works with both.
 
-## 日本語の説明
+</details>
 
-### 🔧 機能
+<details>
+<summary>Moving from himiyosh.lineformatter</summary>
 
-- リッチ テキスト エディター (Dynamics 365 など) に貼り付けても空行が消えないようにコピー (Windows / Mac 両対応)
-- 空行に見えない文字を入れる (ドキュメントを直接変更)
-- 2つ以上連続する改行(`\n\n` など)を1つの `\n` にまとめます
-- `\n` を `\n\n` に置換（連続改行は維持）
-- `;` を `\n` に置換
-- テキスト選択時は選択範囲だけ、選択なしならドキュメント全体が対象
+LineFormatter used to be published as `himiyosh.lineformatter`. From version 0.1.0 it is published by Studio344 as `Studio344.line-formatter`. Uninstall the earlier extension and install this one. The setting names are the same, so your settings carry over.
 
-### 🤔 空行が消える理由
+</details>
 
-Dynamics 365 のメール エディターなどのリッチ テキスト エディターは、貼り付けたテキストを 1 行ずつ HTML の段落に変換します。空行は中身のない段落になり、削除されるか高さ 0 で表示されるため、空行を何個重ねても消えてしまいます。
+## Privacy and support
 
-LineFormatter は空行に見えない文字 (既定は全角スペース) を入れて、段落を「空ではない」状態にすることで空行を残します。
+LineFormatter runs entirely inside VS Code. It reads the text you select and writes to your editor or clipboard, and it does not send your text anywhere.
 
-### 🧭 使い方
+Found a problem or have an idea? Open a [GitHub issue](https://github.com/Studio344/LineFormatter/issues).
 
-#### リッチ テキスト用にコピー (おすすめ)
+## Project links
 
-1. コピーしたい範囲を選択 (選択なしならドキュメント全体)
-2. 右クリックして「`LineFormatter: Copy for Rich Text Paste (keep blank lines)`」を選択 (コマンド パレット `Ctrl+Shift+P` / `Cmd+Shift+P` からも実行できます)
-3. Dynamics 365 などに貼り付け
+[Changelog](CHANGELOG.md) · [MIT license](LICENSE.md)
 
-元のドキュメントは変更されません。プレーン テキストだけをコピーするので、VS Code の文字色やフォントがメールに入り込むこともありません。
+For development, run `npm ci`, then `npm run lint` and `npm run test:unit` from a checkout.
 
-ショートカットで実行したい場合は、キーボード ショートカットで `extension.copyForRichTextPaste` にキーを割り当ててください。
-
-#### その他のコマンド
-
-1. コマンドパレット（`Ctrl+Shift+P` / `Cmd+Shift+P`）を開く
-2. 「`LineFormatter: Fill Blank Lines for Rich Text Paste`」「`LineFormatter: Convert Double Newlines to Single`」「`LineFormatter: Convert Single Newlines to Double`」「`LineFormatter: Convert Semicolons to Newlines`」のいずれかを実行
-3. 結果を確認！
-
-### ⚙️ 設定
-
-- `lineformatter.richTextPaste.mode`: 既定は `doubleAndFill` (各行を段落に分け、空行に見えない文字を入れる。Windows / Mac どちらの環境でも動く想定)。`fillOnly` は空行に文字を入れるだけです。
-- `lineformatter.richTextPaste.filler`: 空行に入れる文字。既定は `fullWidthSpace` (全角スペース)、`nbsp` (ノーブレーク スペース) も選べます。
-
----
-
-💬 ご意見・改善要望は GitHub にてお待ちしております。
+LineFormatter is free to use. [GitHub Sponsors](https://github.com/sponsors/himiyosh) · [Gumroad Coffee](https://himiyosh.gumroad.com/coffee)

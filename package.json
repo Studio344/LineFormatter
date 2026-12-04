@@ -1,16 +1,34 @@
 {
   "name": "line-formatter",
   "displayName": "LineFormatter (Studio344)",
-  "description": "Normalize newline characters, and copy text so that blank lines survive pasting into rich text editors such as Dynamics 365.",
+  "description": "Copy text so blank lines survive pasting into rich text editors such as Dynamics 365 and web mail, on Windows and Mac. Plus quick newline cleanup commands.",
   "publisher": "Studio344",
   "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#16388C",
+    "theme": "dark"
+  },
   "license": "MIT",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "engines": {
     "vscode": "^1.98.0"
   },
   "categories": [
+    "Formatters",
     "Other"
+  ],
+  "keywords": [
+    "newline",
+    "line break",
+    "blank line",
+    "empty line",
+    "paste",
+    "clipboard",
+    "rich text",
+    "email",
+    "Dynamics 365",
+    "改行",
+    "空行"
   ],
   "activationEvents": [],
   "main": "./out/extension.js",
