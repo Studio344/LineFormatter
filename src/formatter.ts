@@ -3,7 +3,7 @@
 
 export type Eol = '\n' | '\r\n';
 
-/** How text is prepared before pasting into a rich text editor such as DfM. */
+/** How text is prepared before pasting into a rich text editor such as Dynamics 365. */
 export type RichTextPasteMode = 'doubleAndFill' | 'fillOnly';
 
 /** Character placed on blank lines so the rich text editor does not drop them. */

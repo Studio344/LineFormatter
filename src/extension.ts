@@ -42,7 +42,7 @@ function getRichTextPasteSettings(): { mode: RichTextPasteMode; filler: string }
 
 /**
  * Copies the selection (or the whole document) to the clipboard, prepared for
- * pasting into a rich text editor such as DfM. The document itself is not
+ * pasting into a rich text editor such as Dynamics 365. The document itself is not
  * changed, and only plain text is copied, so no editor colours or fonts follow.
  */
 async function copyForRichTextPaste() {

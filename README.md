@@ -1,9 +1,9 @@
 # LineFormatter README
-🚀 A simple VS Code extension to normalize newline characters in your text, and to copy text so that blank lines survive pasting into rich text editors such as Dynamics 365 (DfM).
+🚀 A simple VS Code extension to normalize newline characters in your text, and to copy text so that blank lines survive pasting into rich text editors such as Dynamics 365.
 
-> 📦 From version 0.1.0, LineFormatter is published by **Studio344** (`Studio344.lineformatter`). If you installed the earlier `himiyosh.lineformatter`, please uninstall it and install this one.
+> 📦 From version 0.1.0, LineFormatter is published by **Studio344** (`Studio344.line-formatter`). If you installed the earlier `himiyosh.lineformatter`, please uninstall it and install this one.
 >
-> 0.1.0 から公開元が **Studio344** (`Studio344.lineformatter`) になりました。旧版 `himiyosh.lineformatter` をお使いの方は、アンインストールしてこちらをインストールしてください。
+> 0.1.0 から公開元が **Studio344** (`Studio344.line-formatter`) になりました。旧版 `himiyosh.lineformatter` をお使いの方は、アンインストールしてこちらをインストールしてください。
 
 ---
 
@@ -78,7 +78,7 @@ MIT
 
 ### 🔧 機能
 
-- リッチ テキスト エディター (DfM など) に貼り付けても空行が消えないようにコピー (Windows / Mac 両対応)
+- リッチ テキスト エディター (Dynamics 365 など) に貼り付けても空行が消えないようにコピー (Windows / Mac 両対応)
 - 空行に見えない文字を入れる (ドキュメントを直接変更)
 - 2つ以上連続する改行(`\n\n` など)を1つの `\n` にまとめます
 - `\n` を `\n\n` に置換（連続改行は維持）
@@ -87,7 +87,7 @@ MIT
 
 ### 🤔 空行が消える理由
 
-DfM のメール エディターなどのリッチ テキスト エディターは、貼り付けたテキストを 1 行ずつ HTML の段落に変換します。空行は中身のない段落になり、削除されるか高さ 0 で表示されるため、空行を何個重ねても消えてしまいます。
+Dynamics 365 のメール エディターなどのリッチ テキスト エディターは、貼り付けたテキストを 1 行ずつ HTML の段落に変換します。空行は中身のない段落になり、削除されるか高さ 0 で表示されるため、空行を何個重ねても消えてしまいます。
 
 LineFormatter は空行に見えない文字 (既定は全角スペース) を入れて、段落を「空ではない」状態にすることで空行を残します。
 
@@ -97,7 +97,7 @@ LineFormatter は空行に見えない文字 (既定は全角スペース) を�
 
 1. コピーしたい範囲を選択 (選択なしならドキュメント全体)
 2. 右クリックして「`LineFormatter: Copy for Rich Text Paste (keep blank lines)`」を選択 (コマンド パレット `Ctrl+Shift+P` / `Cmd+Shift+P` からも実行できます)
-3. DfM などに貼り付け
+3. Dynamics 365 などに貼り付け
 
 元のドキュメントは変更されません。プレーン テキストだけをコピーするので、VS Code の文字色やフォントがメールに入り込むこともありません。
 
@@ -111,7 +111,7 @@ LineFormatter は空行に見えない文字 (既定は全角スペース) を�
 
 ### ⚙️ 設定
 
-- `lineformatter.richTextPaste.mode`: 既定は `doubleAndFill` (各行を段落に分け、空行に見えない文字を入れる。Windows / Mac どちらの DfM でも動く想定)。`fillOnly` は空行に文字を入れるだけです。
+- `lineformatter.richTextPaste.mode`: 既定は `doubleAndFill` (各行を段落に分け、空行に見えない文字を入れる。Windows / Mac どちらの環境でも動く想定)。`fillOnly` は空行に文字を入れるだけです。
 - `lineformatter.richTextPaste.filler`: 空行に入れる文字。既定は `fullWidthSpace` (全角スペース)、`nbsp` (ノーブレーク スペース) も選べます。
 
 ---

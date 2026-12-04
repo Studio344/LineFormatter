@@ -1,7 +1,7 @@
 {
-  "name": "lineformatter",
-  "displayName": "LineFormatter",
-  "description": "Normalize newline characters, and copy text so that blank lines survive pasting into rich text editors such as Dynamics 365 (DfM).",
+  "name": "line-formatter",
+  "displayName": "LineFormatter (Studio344)",
+  "description": "Normalize newline characters, and copy text so that blank lines survive pasting into rich text editors such as Dynamics 365.",
   "publisher": "Studio344",
   "icon": "icon.png",
   "license": "MIT",
