@@ -4,6 +4,12 @@ All notable changes to the "lineformatter" extension will be documented in this 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [0.1.1]
+
+- Refreshed the Marketplace listing: new icon in the Studio344 style, banner, before and after image, richer description, keywords and categories.
+- Rewrote the README in English and Japanese (README.ja.md).
+- Made the package smaller by replacing the 1 MB icon and leaving README images and tests out of the VSIX.
+
 ## [0.1.0]
 
 - Now published by Studio344 (`Studio344.line-formatter`). The earlier `himiyosh.lineformatter` is no longer updated.
