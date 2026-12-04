@@ -4,8 +4,8 @@
 
 **メールやリッチ テキスト エディターに貼り付けても、空行が 1 つも消えません。**
 
-[![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/Studio344.line-formatter?label=Marketplace&color=2F7DF6&labelColor=16388C)](https://marketplace.visualstudio.com/items?itemName=Studio344.line-formatter)
-[![Installs](https://img.shields.io/visual-studio-marketplace/i/Studio344.line-formatter?color=2F7DF6&labelColor=16388C)](https://marketplace.visualstudio.com/items?itemName=Studio344.line-formatter)
+[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code%20Marketplace-Install-2F7DF6?labelColor=16388C)](https://marketplace.visualstudio.com/items?itemName=Studio344.line-formatter)
+[![Windows and Mac](https://img.shields.io/badge/works%20on-Windows%20%7C%20Mac-2F7DF6?labelColor=16388C)](#使用例)
 [![License: MIT](https://img.shields.io/badge/license-MIT-9AF0DC?labelColor=16388C)](LICENSE.md)
 
 [English](README.md) · **日本語**
