@@ -4,6 +4,10 @@ All notable changes to the "lineformatter" extension will be documented in this 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [0.1.2]
+
+- Replaced the retired Marketplace version and install badges in the README with static badges.
+
 ## [0.1.1]
 
 - Refreshed the Marketplace listing: new icon in the Studio344 style, banner, before and after image, richer description, keywords and categories.
