@@ -2,7 +2,7 @@
   "name": "lineformatter",
   "displayName": "LineFormatter",
   "description": "Normalize newline characters, and copy text so that blank lines survive pasting into rich text editors such as Dynamics 365 (DfM).",
-  "publisher": "himiyosh",
+  "publisher": "Studio344",
   "icon": "icon.png",
   "license": "MIT",
   "version": "0.1.0",
@@ -100,6 +100,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/himiyosh/LineFormatter"
+    "url": "https://github.com/Studio344/LineFormatter"
+  },
+  "homepage": "https://github.com/Studio344/LineFormatter#readme",
+  "bugs": {
+    "url": "https://github.com/Studio344/LineFormatter/issues"
   }
 }

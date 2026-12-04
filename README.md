@@ -1,6 +1,10 @@
 # LineFormatter README
 🚀 A simple VS Code extension to normalize newline characters in your text, and to copy text so that blank lines survive pasting into rich text editors such as Dynamics 365 (DfM).
 
+> 📦 From version 0.1.0, LineFormatter is published by **Studio344** (`Studio344.lineformatter`). If you installed the earlier `himiyosh.lineformatter`, please uninstall it and install this one.
+>
+> 0.1.0 から公開元が **Studio344** (`Studio344.lineformatter`) になりました。旧版 `himiyosh.lineformatter` をお使いの方は、アンインストールしてこちらをインストールしてください。
+
 ---
 
 ## Features
