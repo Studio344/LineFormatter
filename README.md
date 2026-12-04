@@ -4,7 +4,7 @@
 
 **Paste into email and rich text editors without losing a single blank line.**
 
-[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code%20Marketplace-Install-2F7DF6?labelColor=16388C)](https://marketplace.visualstudio.com/items?itemName=Studio344.line-formatter)
+[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code%20Marketplace-Install-2F7DF6?labelColor=16388C)](https://marketplace.visualstudio.com/items?itemName=himiyosh.lineformatter)
 [![Windows and Mac](https://img.shields.io/badge/works%20on-Windows%20%7C%20Mac-2F7DF6?labelColor=16388C)](#see-it-in-action)
 [![License: MIT](https://img.shields.io/badge/license-MIT-9AF0DC?labelColor=16388C)](LICENSE.md)
 
@@ -12,7 +12,7 @@
 
 </div>
 
-**Try it now:** [Install from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Studio344.line-formatter) · or run `ext install Studio344.line-formatter` in the VS Code Quick Open (`Ctrl+P` / `Cmd+P`)
+**Try it now:** [Install from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=himiyosh.lineformatter) · or run `ext install himiyosh.lineformatter` in the VS Code Quick Open (`Ctrl+P` / `Cmd+P`)
 
 ## See it in action
 
@@ -25,7 +25,7 @@
 
 ## Quick start
 
-1. Install LineFormatter from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=Studio344.line-formatter).
+1. Install LineFormatter from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=himiyosh.lineformatter).
 2. Select the text you want to send. Select nothing to use the whole file.
 3. Right-click and choose **LineFormatter: Copy for Rich Text Paste (keep blank lines)**, then paste into your email or editor.
 
@@ -58,13 +58,6 @@ Rich text editors turn each pasted line into an HTML paragraph. A blank line bec
 LineFormatter puts an invisible character on every blank line. The paragraph is no longer empty, so the editor keeps it, and nothing extra shows in the message.
 
 In `doubleAndFill` mode, the lines are also separated by an empty line. Editors that treat every newline as a line break drop those separators, and editors that only split paragraphs on a double newline still get one paragraph per line, so one copy works with both.
-
-</details>
-
-<details>
-<summary>Moving from himiyosh.lineformatter</summary>
-
-LineFormatter used to be published as `himiyosh.lineformatter`. From version 0.1.0 it is published by Studio344 as `Studio344.line-formatter`. Uninstall the earlier extension and install this one. The setting names are the same, so your settings carry over.
 
 </details>
 

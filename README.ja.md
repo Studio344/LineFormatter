@@ -4,7 +4,7 @@
 
 **メールやリッチ テキスト エディターに貼り付けても、空行が 1 つも消えません。**
 
-[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code%20Marketplace-Install-2F7DF6?labelColor=16388C)](https://marketplace.visualstudio.com/items?itemName=Studio344.line-formatter)
+[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code%20Marketplace-Install-2F7DF6?labelColor=16388C)](https://marketplace.visualstudio.com/items?itemName=himiyosh.lineformatter)
 [![Windows and Mac](https://img.shields.io/badge/works%20on-Windows%20%7C%20Mac-2F7DF6?labelColor=16388C)](#使用例)
 [![License: MIT](https://img.shields.io/badge/license-MIT-9AF0DC?labelColor=16388C)](LICENSE.md)
 
@@ -12,7 +12,7 @@
 
 </div>
 
-**今すぐ試す:** [Visual Studio Marketplace からインストール](https://marketplace.visualstudio.com/items?itemName=Studio344.line-formatter) · VS Code のクイック オープン (`Ctrl+P` / `Cmd+P`) で `ext install Studio344.line-formatter` を実行してもインストールできます
+**今すぐ試す:** [Visual Studio Marketplace からインストール](https://marketplace.visualstudio.com/items?itemName=himiyosh.lineformatter) · VS Code のクイック オープン (`Ctrl+P` / `Cmd+P`) で `ext install himiyosh.lineformatter` を実行してもインストールできます
 
 ## 使用例
 
@@ -25,7 +25,7 @@
 
 ## はじめかた
 
-1. [Marketplace](https://marketplace.visualstudio.com/items?itemName=Studio344.line-formatter) から LineFormatter をインストールします。
+1. [Marketplace](https://marketplace.visualstudio.com/items?itemName=himiyosh.lineformatter) から LineFormatter をインストールします。
 2. 送りたいテキストを選択します。何も選択しなければファイル全体が対象です。
 3. 右クリックして「**LineFormatter: Copy for Rich Text Paste (keep blank lines)**」を選び、メールやエディターに貼り付けます。
 
@@ -58,13 +58,6 @@
 LineFormatter は空行に見えない文字を入れます。段落が空ではなくなるので、エディターは空行を残し、メールの見た目には何も増えません。
 
 `doubleAndFill` モードでは、各行のあいだにも空行を挟みます。改行ごとに行を分けるエディターではこの空行が消え、改行 2 つで段落を分けるエディターでは 1 行ずつ段落になります。そのため、同じコピーでどちらのエディターにも対応できます。
-
-</details>
-
-<details>
-<summary>himiyosh.lineformatter から移行する場合</summary>
-
-LineFormatter は以前 `himiyosh.lineformatter` として公開していました。0.1.0 からは Studio344 が `Studio344.line-formatter` として公開しています。以前の拡張機能をアンインストールして、こちらをインストールしてください。設定名は同じなので、設定はそのまま引き継がれます。
 
 </details>
 

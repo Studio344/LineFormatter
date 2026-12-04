@@ -4,6 +4,10 @@ All notable changes to the "lineformatter" extension will be documented in this 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [0.1.3]
+
+- Published again as `himiyosh.lineformatter`, so existing installs get every update. The publisher display name is now Studio344, and the short-lived `Studio344.line-formatter` listing was removed.
+
 ## [0.1.2]
 
 - Replaced the retired Marketplace version and install badges in the README with static badges.

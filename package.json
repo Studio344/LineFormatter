@@ -1,15 +1,15 @@
 {
-  "name": "line-formatter",
-  "displayName": "LineFormatter (Studio344)",
+  "name": "lineformatter",
+  "displayName": "LineFormatter",
   "description": "Copy text so blank lines survive pasting into rich text editors such as Dynamics 365 and web mail, on Windows and Mac. Plus quick newline cleanup commands.",
-  "publisher": "Studio344",
+  "publisher": "himiyosh",
   "icon": "icon.png",
   "galleryBanner": {
     "color": "#16388C",
     "theme": "dark"
   },
   "license": "MIT",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "engines": {
     "vscode": "^1.98.0"
   },
